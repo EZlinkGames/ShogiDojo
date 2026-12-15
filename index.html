@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shogi Dojo 将棋道場</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="https://artifactcdn.diabrowser.engineering/ajax/libs/tone/Tone.min.js"></script>
+</head>
+<body class="bg-washi">
+<!-- Ink filter: roughens kanji edges and adds dry-brush texture so they look hand-painted -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="brushInk" x="-15%" y="-15%" width="130%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="wobble"/>
+    <feDisplacementMap in="SourceGraphic" in2="wobble" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+    <feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="3" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.25" result="grainA"/>
+    <feComposite in="rough" in2="grainA" operator="in" result="dry"/>
+    <feGaussianBlur in="rough" stdDeviation="0.35" result="bleed"/>
+    <feComponentTransfer in="bleed" result="bleedA"><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+    <feMerge><feMergeNode in="bleedA"/><feMergeNode in="dry"/></feMerge>
+  </filter>
+</svg>
+<header class="topbar">
+  <div class="brand"><svg class="logo" viewBox="0 0 88 100" aria-label="Gold general"><defs><linearGradient id="lgw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9e2ad"/><stop offset=".55" stop-color="#eec885"/><stop offset="1" stop-color="#d9a85c"/></linearGradient><pattern id="lgg" width="5" height="100" patternUnits="userSpaceOnUse"><rect width="1" height="100" fill="rgba(140,85,25,.12)"/></pattern></defs><polygon points="44,2 77,14 86,98 2,98 11,14" fill="url(#lgw)" stroke="#7a4c1c" stroke-width="2.5" stroke-linejoin="round"/><polygon points="44,2 77,14 86,98 2,98 11,14" fill="url(#lgg)"/><text x="44" y="53" font-size="31" text-anchor="middle" class="logo-k">金</text><text x="44" y="88" font-size="31" text-anchor="middle" class="logo-k">将</text></svg><div><h1>Shōgi Dōjo</h1><small>将棋道場</small></div></div>
+  <div class="top-right">
+    <button id="musicBtn" class="ghost" title="Shakuhachi &amp; koto">♪ 音楽 Music</button>
+    <span id="userBadge"></span>
+    <button id="logoutBtn" class="ghost" style="display:none">Sign out</button>
+  </div>
+</header>
+
+<!-- Auth -->
+<section id="scr-auth" class="screen active">
+  <div class="panel auth">
+    <div class="vert-title">いざ、対局</div>
+    <div class="auth-body">
+      <h2>Welcome to the dōjo</h2>
+      <p class="muted">Create an account or sign in. Each account keeps its own settings and record against every bot.</p>
+      <div class="tabs"><button data-tab="login" class="tab on">Sign in · 入門</button><button data-tab="register" class="tab">Create account · 登録</button></div>
+      <form id="authForm">
+        <label>Name<input id="authUser" autocomplete="username" required maxlength="20"></label>
+        <label>Password<input id="authPass" type="password" autocomplete="current-password" required minlength="3"></label>
+        <label class="reg-only">Confirm password<input id="authPass2" type="password" autocomplete="new-password"></label>
+        <label class="remember"><input type="checkbox" id="authRemember" checked> Stay signed in on this laptop</label>
+        <button class="btn primary" type="submit" id="authSubmit">Sign in</button>
+        <p id="authMsg" class="msg"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Menu -->
+<section id="scr-menu" class="screen">
+  <div class="menu-wrap">
+    <p class="greet" id="greet">ようこそ</p>
+    <h2 id="greetName">Choose your path</h2>
+    <div class="mode-grid">
+      <button class="mode-card learn-card" data-go="learn"><span class="kanji">学</span><b>Learn shogi</b><small>A path of lessons and puzzles, from the first move to checkmate</small></button>
+      <button class="mode-card" data-go="bots"><span class="kanji">機</span><b>Versus the masters</b><small>Ten opponents, level 1 to 10</small></button>
+      <button class="mode-card" data-go="local"><span class="kanji">対</span><b>Two players</b><small>Sit face to face on one screen</small></button>
+      <button class="mode-card" data-go="settings"><span class="kanji">設</span><b>Settings</b><small>Pieces, boards, backgrounds, music</small></button>
+    </div>
+    <p class="stats-line" id="statsLine"></p>
+  </div>
+</section>
+
+<!-- Bots -->
+<section id="scr-bots" class="screen">
+  <div class="menu-wrap">
+    <button class="btn small back" data-go="menu">← Back</button>
+    <div class="bot-head">
+      <div><p class="greet">十人の相手</p><h2>Choose your opponent</h2></div>
+      <div class="side-pick">You play
+        <div class="seg" id="sideSeg"><button data-side="0" class="on">▲ Sente (first)</button><button data-side="1">△ Gote</button><button data-side="r">Random</button></div>
+      </div>
+    </div>
+    <div class="clock-pick panel">
+      <div class="cp-row"><span class="cp-label">持ち時間 · Time</span><div class="seg wrap" id="timeSeg"></div></div>
+      <div class="cp-row" id="byoWrap"><span class="cp-label">秒読み · Byōyomi</span><input type="range" id="byoRange" min="1" max="30" step="1"><b id="byoVal">10 s</b>
+        <small class="muted">After your main time runs out, each move must be made within this many seconds.</small></div>
+    </div>
+    <div class="bot-grid" id="botGrid"></div>
+  </div>
+</section>
+
+<!-- Game -->
+<section id="scr-game" class="screen">
+  <div class="game">
+    <div class="stand-col top">
+      <div class="player-tag" id="tag1"><span class="mk">☖</span><span id="name1">Gote</span><span class="clock" id="clock1"></span></div>
+      <div class="komadai" id="hand1"></div>
+    </div>
+    <div class="board-wrap bd-kaya" id="boardWrap">
+      <div class="coords-top" id="coordsTop"></div>
+      <div class="coords-right" id="coordsRight"></div>
+      <div class="board" id="board"></div>
+    </div>
+    <div class="stand-col bottom">
+      <div class="komadai" id="hand0"></div>
+      <div class="player-tag" id="tag0"><span class="mk">☗</span><span id="name0">Sente</span><span class="clock" id="clock0"></span></div>
+    </div>
+    <div class="side">
+      <div class="panel status" id="status"></div>
+      <div class="thinking" id="thinking"><i></i><span>Thinking…</span></div>
+      <div class="panel kifu" id="kifu"></div>
+      <div class="ctrls">
+        <button class="btn small" id="undoBtn">待った Undo</button>
+        <button class="btn small" id="flipBtn">反転 Flip</button>
+        <button class="btn small" id="resignBtn">投了 Resign</button>
+        <button class="btn small" id="leaveBtn">Menu</button>
+      </div>
+      <div class="letter-box panel" id="letterBox" style="padding:12px">
+        <div style="font-size:13px;margin-bottom:6px">Send this code to your friend after your move:</div>
+        <textarea id="letterOut" readonly></textarea>
+        <div class="ctrls" style="margin:6px 0 10px"><button class="btn small" id="copyCode">Copy code</button></div>
+        <div style="font-size:13px;margin-bottom:6px">Paste your friend's code to receive their move:</div>
+        <textarea id="letterIn"></textarea>
+        <div class="ctrls" style="margin-top:6px"><button class="btn small primary" id="loadCode">Receive move</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Learn -->
+<section id="scr-learn" class="screen">
+  <div class="menu-wrap">
+    <div id="learnPath">
+      <button class="btn small back" data-go="menu">← Back</button>
+      <p class="greet">将棋の道</p><h2>The path of shogi</h2>
+      <p class="muted" id="learnProg"></p>
+      <div class="stones" id="stones"></div>
+    </div>
+    <div id="learnLesson" style="display:none">
+      <button class="btn small back" id="lBack">← The path</button>
+      <div class="lesson">
+        <div class="panel lesson-text">
+          <p class="greet" id="lUnit"></p>
+          <div class="l-head"><div class="l-piece" id="lPiece"></div><h2 id="lTitle"></h2></div>
+          <div class="l-body" id="lText"></div>
+          <div class="l-task">
+            <div class="l-dots" id="lDots"></div>
+            <b id="lTask"></b>
+            <p class="l-msg" id="lMsg"></p>
+          </div>
+          <div class="ctrls">
+            <button class="btn small" id="lReset">やり直し Reset</button>
+            <button class="btn small" id="lHint">Hint</button>
+            <button class="btn small primary" id="lNext">Next →</button>
+          </div>
+        </div>
+        <div class="lesson-board" id="lBoardCol">
+          <div class="board-wrap bd-kaya" id="lWrap"><div class="board" id="lBoard"></div></div>
+          <div class="l-hand-row"><span class="l-hand-label">持ち駒 · your hand</span><div class="komadai l-hand" id="lHand"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Settings -->
+<section id="scr-settings" class="screen">
+  <div class="menu-wrap">
+    <button class="btn small back" data-go="menu">← Back</button>
+    <p class="greet">設定</p><h2>Settings for <span id="setName"></span></h2>
+    <div class="set-grid">
+      <div class="panel set-card">
+        <h3>Piece set · 駒</h3>
+        <div class="setset">
+          <button class="opt" data-pieces="traditional"><b>Traditional</b><br><small class="muted">Two-character kanji, as carved on real koma</small><div class="set-preview" id="prevTrad"></div></button>
+          <button class="opt" data-pieces="simple"><b>Simple</b><br><small class="muted">One kanji per piece, easier to read</small><div class="set-preview" id="prevSimple"></div></button>
+          <button class="opt" data-pieces="english"><b>English</b><br><small class="muted">English names written on the pieces</small><div class="set-preview" id="prevEnglish"></div></button>
+          <button class="opt" data-pieces="guide"><b>Movement guide</b><br><small class="muted">Dots show steps, arrows show sliding moves</small><div class="set-preview" id="prevGuide"></div></button>
+        </div>
+      </div>
+      <div class="panel set-card">
+        <h3>Music · 音楽</h3>
+        <div class="toggle-line">Music <input type="checkbox" id="setMusic"></div>
+        <div class="toggle-line">Style <select id="setStyle" class="style-select"></select></div>
+        <div class="toggle-line">Music volume <input type="range" id="setVol" min="0" max="1" step="0.05"></div>
+        <div class="toggle-line">Piece sounds <input type="checkbox" id="setSfx"></div>
+        <div class="toggle-line">Show legal moves <input type="checkbox" id="setHints"></div>
+        <div class="toggle-line">Two players: turn board after each move <input type="checkbox" id="setFlip"></div>
+      </div>
+      <div class="panel set-card">
+        <h3>Other · その他</h3>
+        <div class="toggle-line">Imaginary pieces <input type="checkbox" id="setExtra"></div>
+        <div id="imagOpts" class="imag-opts">
+          <div class="toggle-line sub">Samurai 侍将 &amp; Hero 英雄 <input type="checkbox" id="setSamurai"></div>
+          <div style="display:flex;gap:14px;align-items:center;margin:8px 0 4px">
+            <div class="set-preview" id="prevExtra"></div>
+            <p class="muted" style="font-size:13px;margin:0">The <b>Samurai</b> starts one square in front of the king and moves one square in any direction. Promoted, it becomes the <b>Hero</b>, which moves as far as it likes in any direction.</p>
+          </div>
+          <div class="toggle-line sub"><span id="customLabel">Your own piece · 創作駒</span> <input type="checkbox" id="setCustomOn"></div>
+          <div class="rename-row" id="renameRow">
+            <label>Name<input id="rnName" maxlength="12"></label>
+            <label>Kanji<input id="rnKanji" maxlength="2"></label>
+            <label class="rn-pro">Promoted name<input id="rnPName" maxlength="12"></label>
+            <label class="rn-pro">Kanji<input id="rnPKanji" maxlength="2"></label>
+          </div>
+          <div style="display:flex;gap:14px;align-items:center;margin:8px 0 4px">
+            <div class="set-preview" id="prevCustom"></div>
+            <div><p class="muted" id="customDesc" style="font-size:13px;margin:0 0 8px">Design a piece: its name, kanji, how it moves and what it promotes to.</p>
+            <button class="btn small" id="editPieceBtn">Create piece</button></div>
+          </div>
+          <p class="muted" style="font-size:12px;margin:6px 0 0">Changes apply to new games.</p>
+        </div>
+      </div>
+      <div class="panel set-card">
+        <h3>Screen background · 背景</h3>
+        <div class="choice-row" id="bgChoices"></div>
+      </div>
+      <div class="panel set-card">
+        <h3>Board · 盤</h3>
+        <div class="choice-row" id="boardChoices"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Online -->
+<section id="scr-online" class="screen">
+  <div class="menu-wrap">
+    <button class="btn small back" data-go="menu">← Back</button>
+    <p class="greet">遠隔対局</p><h2>Playing online</h2>
+    <div class="online-grid">
+      <div class="panel">
+        <h3>Live online play needs a server</h3>
+        <p class="muted">This app runs entirely in your browser, so it can't host live matches by itself. With a small game server (for example a WebSocket service), the online mode would:</p>
+        <ol>
+          <li>Sync accounts to the server so you can sign in on any device.</li>
+          <li>Offer quick match against players of a similar rating, plus private rooms with an invite code.</li>
+          <li>Send each move to both players instantly and check it on the server so nobody can cheat.</li>
+          <li>Run game clocks (e.g. 10 min + 30 s byōyomi) and handle disconnects and reconnects.</li>
+          <li>Keep a rating, game history and kifu replays for every account.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Play by letter · 手紙将棋</h3>
+        <p class="muted">Works today, with no server. Each player opens this app on their own device. After every move you copy a short code and send it in any chat app. Your friend pastes it in to see your move, plays theirs, and sends a code back.</p>
+        <div class="ctrls" style="margin-top:12px">
+          <button class="btn primary" id="letterNew0">Start as ▲ Sente</button>
+          <button class="btn" id="letterNew1">Join as △ Gote</button>
+        </div>
+        <p class="muted" style="font-size:13px;margin-top:12px">Gote: press "Join as Gote", then paste the first code from your friend.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modals -->
+<div class="modal" id="pieceModal"><div class="panel box editor">
+  <p class="greet">創作駒</p><h3>Create your piece</h3>
+  <div class="ed-cols">
+    <div class="ed-col">
+      <h4>Piece</h4>
+      <label>English name<input id="edName" maxlength="12" placeholder="Ninja"></label>
+      <label>Kanji (1 or 2)<input id="edKanji" maxlength="2" placeholder="忍者"></label>
+      <div class="mv-grid" id="mvBase"></div>
+    </div>
+    <div class="ed-col">
+      <h4><label class="inline"><input type="checkbox" id="edPromo"> Can promote</label></h4>
+      <div id="edPromoFields">
+        <label>Promoted name<input id="edPName" maxlength="12" placeholder="Shadow"></label>
+        <label>Kanji (1 or 2)<input id="edPKanji" maxlength="2" placeholder="影"></label>
+        <div class="mv-grid" id="mvPro"></div>
+      </div>
+    </div>
+  </div>
+  <p class="muted ed-help">Top of the grid is forward. Click a square next to the piece once for <b>●</b> one step, twice for <b>➜</b> slide as far as it can go, a third time to clear. Outer squares are <b>○</b> jumps that leap over pieces.</p>
+  <label class="ed-start">Starts on <select id="edCol"></select></label>
+  <div class="ctrls" style="justify-content:center;margin-top:14px">
+    <button class="btn" id="edCancel">← Back</button>
+    <button class="btn" id="edDelete">Delete piece</button>
+    <button class="btn primary" id="edSave">Save piece</button>
+  </div>
+</div></div>
+<div class="modal" id="promoModal"><div class="panel box"><h3>Promote? · 成りますか</h3><div class="promo-opts" id="promoOpts"></div><br><button class="btn small" id="promoBack" style="margin-top:10px">← Back · 戻る</button></div></div>
+<div class="modal" id="overModal"><div class="panel box"><div class="over-kanji" id="overKanji">詰み</div><h2 id="overTitle">Checkmate</h2><p class="muted" id="overText"></p><div class="ctrls" style="justify-content:center;margin-top:14px"><button class="btn" id="overReview">Review board</button><button class="btn primary" id="overAgain">Play again</button><button class="btn" id="overMenu">Menu</button></div></div></div>
+
+<script src="engine.js"></script>
+<script src="ai.js"></script>
+<script src="audio.js"></script>
+<script src="pieces.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 100">
+  <defs>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9e2ad"/>
+      <stop offset="0.55" stop-color="#eec885"/>
+      <stop offset="1" stop-color="#d9a85c"/>
+    </linearGradient>
+  </defs>
+  <polygon points="44,2 77,14 86,98 2,98 11,14" fill="url(#w)" stroke="#7a4c1c" stroke-width="4" stroke-linejoin="round"/>
+  <text x="44" y="80" font-size="58" text-anchor="middle" font-family="Yu Mincho, YuMincho, Hiragino Mincho ProN, MS Mincho, serif" font-weight="700" fill="#1b120b">金</text>
+</svg>
