@@ -177,6 +177,25 @@ form input:focus{outline:2px solid rgba(194,59,34,.35);border-color:var(--shu)}
 @keyframes twinkle{50%{transform:scale(.88);opacity:.75}}
 .cell.won{background:rgba(194,59,34,.18)}
 @media (max-width:900px){.lesson{grid-template-columns:1fr}.stone{margin-left:calc(var(--off)*28px)}}
+/* Save codes */
+.linkish{background:none;border:none;padding:0;margin-top:6px;color:var(--ai);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.linkish:hover{color:var(--shu)}
+.restore-box{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed rgba(31,26,22,.25)}
+.restore-box.on{display:block}
+.rs-label{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sumi2);margin-bottom:6px}
+#restoreMsg.ok,#saveInfo.ok{color:var(--matcha)}
+/* Online */
+.room-code{font-family:Consolas,"Courier New",monospace;font-size:42px;letter-spacing:.18em;color:var(--shu);background:rgba(255,253,248,.9);border:2px dashed rgba(194,59,34,.45);border-radius:4px;text-align:center;padding:10px 0;margin:6px 0 12px}
+.join-row{display:flex;gap:8px}
+.join-row input{flex:1;font-family:Consolas,"Courier New",monospace;font-size:22px;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border:1px solid rgba(31,26,22,.3);background:#fffdf8;border-radius:2px;color:var(--sumi);min-width:0}
+.net-line{min-height:1.3em;font-size:14px;color:var(--ai);margin:12px 0 0}
+.net-line.bad{color:var(--shu2)}
+.net-line.ok{color:var(--matcha)}
+.net-status{display:none;align-items:center;gap:8px;font-size:13px;color:var(--sumi2)}
+.net-status.on{display:flex}
+.net-status i{width:9px;height:9px;border-radius:50%;background:#b9b3a6}
+.net-status.up i{background:#5f9a4a;box-shadow:0 0 0 3px rgba(95,154,74,.2)}
+.net-status.down i{background:var(--shu);animation:pulse 1s infinite}
 .reg-only{display:none}
 form label.remember{display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--sumi)}
 form label.remember input{display:inline-block;width:18px;height:18px;margin:0}

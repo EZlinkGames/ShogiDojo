@@ -47,6 +47,17 @@
         <button class="btn primary" type="submit" id="authSubmit">Sign in</button>
         <p id="authMsg" class="msg"></p>
       </form>
+      <button class="linkish" id="restoreToggle" type="button">Have a save code? Restore your account →</button>
+      <div class="restore-box" id="restoreBox">
+        <label class="rs-label">Save code · セーブコード</label>
+        <textarea id="restoreIn" placeholder="SDOJO1-…" spellcheck="false"></textarea>
+        <div class="ctrls" style="margin-top:8px">
+          <button class="btn small primary" id="restoreBtn" type="button">Restore account</button>
+          <button class="btn small" id="restoreFileBtn" type="button">Open save file…</button>
+          <input type="file" id="restoreFile" accept=".txt,text/plain" hidden>
+        </div>
+        <p class="msg" id="restoreMsg"></p>
+      </div>
     </div>
   </div>
 </section>
@@ -60,6 +71,7 @@
       <button class="mode-card learn-card" data-go="learn"><span class="kanji">学</span><b>Learn shogi</b><small>A path of lessons and puzzles, from the first move to checkmate</small></button>
       <button class="mode-card" data-go="bots"><span class="kanji">機</span><b>Versus the masters</b><small>Ten opponents, level 1 to 10</small></button>
       <button class="mode-card" data-go="local"><span class="kanji">対</span><b>Two players</b><small>Sit face to face on one screen</small></button>
+      <button class="mode-card" data-go="online"><span class="kanji">網</span><b>Online</b><small>Play a friend with a room code</small></button>
       <button class="mode-card" data-go="settings"><span class="kanji">設</span><b>Settings</b><small>Pieces, boards, backgrounds, music</small></button>
     </div>
     <p class="stats-line" id="statsLine"></p>
@@ -104,6 +116,7 @@
     <div class="side">
       <div class="panel status" id="status"></div>
       <div class="thinking" id="thinking"><i></i><span>Thinking…</span></div>
+      <div class="net-status" id="netStatus"><i></i><span id="netText">Connecting…</span></div>
       <div class="panel kifu" id="kifu"></div>
       <div class="ctrls">
         <button class="btn small" id="undoBtn">待った Undo</button>
@@ -208,6 +221,13 @@
         </div>
       </div>
       <div class="panel set-card">
+        <h3>Save code · セーブコード</h3>
+        <p class="muted" style="font-size:13px;margin:0 0 10px">Your account lives in this browser. A save code holds everything: settings, your own piece, bot record and lesson progress. Keep it safe, then use <b>Restore your account</b> on the sign-in screen of any device or browser. You'll still need your password.</p>
+        <div class="ctrls"><button class="btn small primary" id="saveMake">Make save code</button><button class="btn small" id="saveCopy" disabled>Copy</button><button class="btn small" id="saveDownload" disabled>Download .txt</button></div>
+        <textarea id="saveOut" readonly placeholder="Press “Make save code”" style="margin-top:10px" spellcheck="false"></textarea>
+        <p class="muted" id="saveInfo" style="font-size:12px;margin:6px 0 0"></p>
+      </div>
+      <div class="panel set-card">
         <h3>Screen background · 背景</h3>
         <div class="choice-row" id="bgChoices"></div>
       </div>
@@ -223,23 +243,37 @@
 <section id="scr-online" class="screen">
   <div class="menu-wrap">
     <button class="btn small back" data-go="menu">← Back</button>
-    <p class="greet">遠隔対局</p><h2>Playing online</h2>
+    <p class="greet">遠隔対局</p><h2>Play a friend online</h2>
     <div class="online-grid">
       <div class="panel">
-        <h3>Live online play needs a server</h3>
-        <p class="muted">This app runs entirely in your browser, so it can't host live matches by itself. With a small game server (for example a WebSocket service), the online mode would:</p>
-        <ol>
-          <li>Sync accounts to the server so you can sign in on any device.</li>
-          <li>Offer quick match against players of a similar rating, plus private rooms with an invite code.</li>
-          <li>Send each move to both players instantly and check it on the server so nobody can cheat.</li>
-          <li>Run game clocks (e.g. 10 min + 30 s byōyomi) and handle disconnects and reconnects.</li>
-          <li>Keep a rating, game history and kifu replays for every account.</li>
-        </ol>
+        <h3>Create a room · 部屋を作る</h3>
+        <div id="hostSetup">
+          <div class="cp-row">You play <div class="seg" id="onSideSeg"><button data-side="0" class="on">▲ Sente</button><button data-side="1">△ Gote</button><button data-side="r">Random</button></div></div>
+          <div class="cp-row" style="margin-top:10px">Clock
+            <select id="onTime" class="style-select"><option value="0">No clock</option><option value="1">1 min</option><option value="3">3 min</option><option value="5">5 min</option><option value="10" selected>10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="60">60 min</option></select>
+            + byōyomi <select id="onByo" class="style-select"><option>5</option><option selected>10</option><option>20</option><option>30</option></select> s
+          </div>
+          <p class="muted" style="font-size:13px">Your imaginary-piece settings (Samurai, your own piece) are used for the room.</p>
+          <button class="btn primary" id="hostBtn">Create room</button>
+        </div>
+        <div id="hostWait" style="display:none">
+          <p class="muted" style="margin:0 0 6px">Send this code (or the invite link) to your friend:</p>
+          <div class="room-code" id="roomCode">······</div>
+          <div class="ctrls"><button class="btn small" id="copyCodeBtn">Copy code</button><button class="btn small" id="copyLinkBtn">Copy invite link</button><button class="btn small" id="cancelHost">Cancel</button></div>
+          <p class="net-line" id="hostStatus"></p>
+        </div>
       </div>
       <div class="panel">
-        <h3>Play by letter · 手紙将棋</h3>
-        <p class="muted">Works today, with no server. Each player opens this app on their own device. After every move you copy a short code and send it in any chat app. Your friend pastes it in to see your move, plays theirs, and sends a code back.</p>
-        <div class="ctrls" style="margin-top:12px">
+        <h3>Join a room · 参加する</h3>
+        <p class="muted" style="font-size:14px;margin-top:0">Enter the code your friend sent you.</p>
+        <div class="join-row"><input id="joinCode" maxlength="9" placeholder="KOMA42" autocomplete="off" spellcheck="false"><button class="btn primary" id="joinBtn">Join</button></div>
+        <p class="net-line" id="joinStatus"></p>
+        <p class="muted" style="font-size:12px;margin-top:18px">How it works: your browsers connect directly to each other (peer-to-peer). Both players need the game open at the same time. A few school, work or mobile networks block direct connections; if joining fails, try another network.</p>
+      </div>
+    </div>
+    <div style="display:none">
+      <div>
+        <div class="ctrls">
           <button class="btn primary" id="letterNew0">Start as ▲ Sente</button>
           <button class="btn" id="letterNew1">Join as △ Gote</button>
         </div>
