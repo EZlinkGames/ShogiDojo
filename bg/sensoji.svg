@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d6e4ee"/><stop offset=".6" stop-color="#eef0ec"/><stop offset="1" stop-color="#f6ecdf"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9c3b8"/><stop offset="1" stop-color="#a9a297"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a82a17"/><stop offset=".4" stop-color="#d0402a"/><stop offset="1" stop-color="#9c2414"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a5856"/><stop offset="1" stop-color="#2f2d2c"/>
+    </linearGradient>
+    <radialGradient id="lantern" cx=".4" cy=".42" r=".7">
+      <stop offset="0" stop-color="#ee5a3a"/><stop offset=".6" stop-color="#c82c1a"/><stop offset="1" stop-color="#8e1a0e"/>
+    </radialGradient>
+    <pattern id="pleat" width="10" height="13" patternUnits="userSpaceOnUse"><rect width="10" height="1.6" fill="rgba(70,0,0,.28)"/></pattern>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a77d26"/><stop offset=".5" stop-color="#f2d27a"/><stop offset="1" stop-color="#a77d26"/></linearGradient>
+    <filter id="smoke" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <filter id="leaf" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="3" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="12"/>
+    </filter>
+    <clipPath id="lanternClip"><ellipse cx="300" cy="400" rx="112" ry="126"/></clipPath>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <!-- distant Tokyo skyline haze -->
+  <g fill="#c4ced6" opacity=".7" filter="url(#soft)">
+    <rect x="980" y="380" width="60" height="260"/><rect x="1060" y="420" width="40" height="220"/><rect x="1450" y="400" width="70" height="240"/>
+    <rect x="1530" y="440" width="50" height="200"/><rect x="0" y="430" width="40" height="210"/>
+    <path d="M1505,400 L1505,170 L1512,120 L1519,170 L1519,400Z" fill="#b8c4ce"/>
+  </g>
+
+  <!-- blossoms around the temple grounds -->
+  <g filter="url(#leaf)" opacity=".9">
+    <g fill="#f2c4d0"><circle cx="1000" cy="520" r="60"/><circle cx="1070" cy="540" r="50"/><circle cx="1500" cy="560" r="64"/><circle cx="1560" cy="520" r="48"/></g>
+    <g fill="#f7d7df"><circle cx="1030" cy="500" r="38"/><circle cx="1530" cy="540" r="36"/></g>
+  </g>
+
+  <!-- Main hall (Hondo) -->
+  <g>
+    <rect x="560" y="500" width="400" height="140" fill="#e4dccb"/>
+    <g fill="url(#red)">
+      <rect x="566" y="500" width="14" height="140"/><rect x="640" y="500" width="14" height="140"/><rect x="714" y="500" width="14" height="140"/>
+      <rect x="792" y="500" width="14" height="140"/><rect x="866" y="500" width="14" height="140"/><rect x="940" y="500" width="14" height="140"/>
+    </g>
+    <rect x="560" y="500" width="400" height="16" fill="#b8321d"/>
+    <g fill="#3d2018" opacity=".7"><rect x="654" y="530" width="60" height="110"/><rect x="728" y="530" width="64" height="110"/><rect x="806" y="530" width="60" height="110"/></g>
+    <g fill="#f0e6d2"><ellipse cx="760" cy="560" rx="18" ry="24"/></g>
+    <path d="M470,505 Q520,496 560,470 L640,360 Q700,330 760,326 Q820,330 880,360 L960,470 Q1000,496 1050,505 L1030,512 L490,512Z" fill="url(#tile)"/>
+    <path d="M640,360 Q700,330 760,326 Q820,330 880,360" fill="none" stroke="#6d6a67" stroke-width="3"/>
+    <path d="M720,380 L760,346 L800,380Z" fill="#d6b45a" opacity=".9"/>
+    <path d="M490,512 L1030,512" stroke="#c9a454" stroke-width="2"/>
+    <rect x="540" y="636" width="440" height="14" fill="#8f877b"/>
+  </g>
+
+  <!-- Five-storey pagoda -->
+  <g transform="translate(1280,0)">
+    <rect x="-110" y="640" width="220" height="14" fill="#8f877b"/>
+    <g fill="#c8361d">
+      <rect x="-60" y="592" width="120" height="48"/><rect x="-54" y="537" width="108" height="40"/>
+      <rect x="-48" y="482" width="96" height="40"/><rect x="-42" y="427" width="84" height="40"/><rect x="-36" y="372" width="72" height="40"/>
+    </g>
+    <g fill="#f1e8d6"><rect x="-18" y="604" width="36" height="30"/><rect x="-16" y="546" width="32" height="26"/><rect x="-14" y="490" width="28" height="26"/><rect x="-12" y="434" width="24" height="26"/><rect x="-10" y="380" width="20" height="26"/></g>
+    <g fill="url(#tile)">
+      <path d="M-115,594 Q-80,588 -54,575 L54,575 Q80,588 115,594 L106,598 L-106,598Z"/>
+      <path d="M-105,539 Q-72,533 -48,520 L48,520 Q72,533 105,539 L96,543 L-96,543Z"/>
+      <path d="M-95,484 Q-65,478 -43,465 L43,465 Q65,478 95,484 L86,488 L-86,488Z"/>
+      <path d="M-85,429 Q-58,423 -38,410 L38,410 Q58,423 85,429 L76,433 L-76,433Z"/>
+      <path d="M-78,374 Q-52,366 -32,352 Q-12,340 0,336 Q12,340 32,352 Q52,366 78,374 L68,378 L-68,378Z"/>
+    </g>
+    <g stroke="#d8b35a" stroke-width="1.4"><line x1="-106" y1="598" x2="106" y2="598"/><line x1="-96" y1="543" x2="96" y2="543"/><line x1="-86" y1="488" x2="86" y2="488"/><line x1="-76" y1="433" x2="76" y2="433"/></g>
+    <rect x="-3" y="226" width="6" height="112" fill="url(#gold)"/>
+    <g fill="url(#gold)"><ellipse cx="0" cy="250" rx="11" ry="3"/><ellipse cx="0" cy="262" rx="12" ry="3"/><ellipse cx="0" cy="274" rx="13" ry="3"/><ellipse cx="0" cy="286" rx="14" ry="3"/><ellipse cx="0" cy="298" rx="15" ry="3"/><ellipse cx="0" cy="310" rx="16" ry="3"/><ellipse cx="0" cy="322" rx="17" ry="3"/></g>
+    <circle cx="0" cy="226" r="6" fill="url(#gold)"/>
+  </g>
+
+  <!-- stone plaza -->
+  <rect y="650" width="1600" height="250" fill="url(#ground)"/>
+  <g stroke="#b3ac9f" stroke-width="1.5" opacity=".8">
+    <path d="M0,690 L1600,690 M0,740 L1600,740 M0,800 L1600,800 M0,870 L1600,870"/>
+    <path d="M200,650 L120,900 M500,650 L460,900 M800,650 L800,900 M1100,650 L1140,900 M1400,650 L1480,900"/>
+  </g>
+
+  <!-- incense burner (jokoro) and smoke -->
+  <g transform="translate(800,0)">
+    <g fill="#fff" opacity=".55" filter="url(#smoke)">
+      <path d="M-10,600 C-40,540 30,500 -10,440 C-40,400 10,360 -20,320 L10,320 C40,360 -10,400 20,440 C60,500 -10,540 20,600Z"/>
+      <path d="M10,600 C40,560 -10,520 40,470 C70,440 40,400 70,370 L90,380 C60,410 90,450 60,480 C20,520 60,560 30,600Z" opacity=".7"/>
+    </g>
+    <path d="M-70,612 L70,612 L56,596 L-56,596Z" fill="#4e4136"/>
+    <rect x="-58" y="612" width="116" height="40" rx="8" fill="#5b4b3c"/>
+    <path d="M-58,624 L58,624" stroke="#8c7558" stroke-width="2"/>
+    <rect x="-40" y="652" width="12" height="26" fill="#4e4136"/><rect x="28" y="652" width="12" height="26" fill="#4e4136"/>
+    <path d="M-50,596 L50,596 L38,574 L-38,574Z" fill="#6a5846"/>
+    <circle cx="0" cy="568" r="8" fill="#6a5846"/>
+  </g>
+
+  <!-- Kaminarimon, the Thunder Gate, with its great red lantern -->
+  <g>
+    <g fill="#2d1c16" opacity=".75"><rect x="104" y="250" width="70" height="420"/><rect x="430" y="250" width="70" height="420"/></g>
+    <g stroke="#5a3a2a" stroke-width="3" opacity=".7">
+      <path d="M104,300 L174,300 M104,360 L174,360 M104,420 L174,420 M104,480 L174,480 M104,540 L174,540 M430,300 L500,300 M430,360 L500,360 M430,420 L500,420 M430,480 L500,480 M430,540 L500,540"/>
+      <path d="M122,250 L122,670 M140,250 L140,670 M158,250 L158,670 M448,250 L448,670 M466,250 L466,670 M484,250 L484,670"/>
+    </g>
+    <g fill="url(#red)"><rect x="66" y="240" width="38" height="450"/><rect x="500" y="240" width="38" height="450"/><rect x="174" y="240" width="24" height="450"/><rect x="406" y="240" width="24" height="450"/></g>
+    <g fill="#2b2522"><rect x="60" y="680" width="50" height="14"/><rect x="494" y="680" width="50" height="14"/></g>
+    <rect x="40" y="226" width="524" height="26" fill="#b8321d"/>
+    <rect x="40" y="246" width="524" height="6" fill="#7e1e10"/>
+    <path d="M-30,232 Q30,222 80,196 L170,120 Q240,100 302,98 Q364,100 434,120 L524,196 Q574,222 634,232 L612,240 L-8,240Z" fill="url(#tile)"/>
+    <path d="M170,120 Q240,100 302,98 Q364,100 434,120" fill="none" stroke="#77736f" stroke-width="3"/>
+    <path d="M-8,240 L612,240" stroke="#c9a454" stroke-width="2"/>
+    <!-- lantern -->
+    <rect x="232" y="252" width="136" height="20" fill="#2b2522"/>
+    <rect x="222" y="268" width="156" height="10" rx="3" fill="#3a302b"/>
+    <ellipse cx="300" cy="400" rx="112" ry="126" fill="url(#lantern)"/>
+    <rect x="186" y="272" width="228" height="256" fill="url(#pleat)" clip-path="url(#lanternClip)"/>
+    <text x="300" y="440" text-anchor="middle" font-size="96" font-weight="700" font-family="Yu Mincho, YuMincho, MS Mincho, serif" fill="#1a0f0c" opacity=".92">雷門</text>
+    <ellipse cx="262" cy="340" rx="40" ry="70" fill="#fff" opacity=".08"/>
+    <rect x="222" y="520" width="156" height="12" rx="3" fill="#3a302b"/>
+    <rect x="236" y="530" width="128" height="22" fill="#2b2522"/>
+    <g fill="#c9a454"><rect x="236" y="536" width="128" height="3"/><rect x="236" y="258" width="136" height="3"/></g>
+  </g>
+</svg>

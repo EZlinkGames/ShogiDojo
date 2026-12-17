@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe9cf"/><stop offset=".5" stop-color="#b9cc9a"/><stop offset="1" stop-color="#6f8a55"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".42" cy=".42" r=".55">
+      <stop offset="0" stop-color="#fff7dc" stop-opacity=".95"/><stop offset=".5" stop-color="#f3efc8" stop-opacity=".35"/><stop offset="1" stop-color="#f3efc8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="verm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c13a17"/><stop offset=".35" stop-color="#f05a26"/><stop offset=".75" stop-color="#e14b1f"/><stop offset="1" stop-color="#a62d12"/>
+    </linearGradient>
+    <linearGradient id="path" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9bfa8"/><stop offset="1" stop-color="#8d826d"/>
+    </linearGradient>
+    <filter id="leaf" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16"/>
+    </filter>
+    <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+
+    <!-- one torii gate, origin at bottom centre -->
+    <g id="torii">
+      <rect x="-118" y="-332" width="32" height="332" fill="url(#verm)"/>
+      <rect x="86" y="-332" width="32" height="332" fill="url(#verm)"/>
+      <rect x="-118" y="-34" width="32" height="34" fill="#1b1512"/>
+      <rect x="86" y="-34" width="32" height="34" fill="#1b1512"/>
+      <g fill="#2a1a12" opacity=".75">
+        <rect x="-108" y="-230" width="3" height="120"/><rect x="-100" y="-220" width="3" height="90"/>
+        <rect x="96" y="-230" width="3" height="120"/><rect x="104" y="-215" width="3" height="80"/>
+      </g>
+      <rect x="-146" y="-276" width="292" height="20" fill="#e14b1f"/>
+      <rect x="-146" y="-258" width="292" height="4" fill="#9e2a10"/>
+      <rect x="-10" y="-304" width="20" height="30" fill="#d44419"/>
+      <path d="M-158,-300 Q0,-294 158,-300 L162,-318 Q0,-310 -162,-318Z" fill="#e85322"/>
+      <path d="M-170,-318 Q0,-308 170,-318 L178,-338 Q0,-326 -178,-338Z" fill="#1d1613"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#sun)"/>
+
+  <!-- cedar forest on Mount Inari -->
+  <g fill="#5d4a3a" opacity=".55">
+    <rect x="60" y="0" width="34" height="760"/><rect x="230" y="0" width="22" height="720"/><rect x="380" y="0" width="28" height="640"/>
+    <rect x="1440" y="0" width="38" height="800"/><rect x="1330" y="0" width="22" height="700"/><rect x="1540" y="0" width="26" height="760"/>
+    <rect x="520" y="0" width="16" height="560"/><rect x="980" y="0" width="16" height="520"/>
+  </g>
+  <g filter="url(#leaf)">
+    <g fill="#3f5c33" opacity=".85">
+      <ellipse cx="120" cy="120" rx="220" ry="150"/><ellipse cx="400" cy="60" rx="240" ry="110"/><ellipse cx="1450" cy="100" rx="250" ry="160"/>
+      <ellipse cx="1200" cy="40" rx="260" ry="100"/><ellipse cx="800" cy="10" rx="240" ry="70"/>
+      <ellipse cx="70" cy="520" rx="140" ry="200"/><ellipse cx="1560" cy="520" rx="140" ry="220"/>
+    </g>
+    <g fill="#5f7f45" opacity=".8">
+      <ellipse cx="250" cy="200" rx="140" ry="80"/><ellipse cx="1300" cy="210" rx="150" ry="80"/><ellipse cx="1000" cy="120" rx="120" ry="60"/>
+      <ellipse cx="200" cy="600" rx="120" ry="140"/><ellipse cx="1430" cy="620" rx="120" ry="150"/>
+    </g>
+    <g fill="#9bb86a" opacity=".6"><ellipse cx="560" cy="160" rx="90" ry="40"/><ellipse cx="1120" cy="180" rx="80" ry="40"/><ellipse cx="300" cy="420" rx="60" ry="80"/></g>
+  </g>
+  <!-- light shafts -->
+  <g fill="#fffbe6" opacity=".22" filter="url(#blur)">
+    <path d="M520,0 L600,0 L760,520 L700,520Z"/><path d="M820,0 L860,0 L780,500 L750,500Z"/><path d="M300,0 L360,0 L660,560 L620,560Z"/>
+  </g>
+
+  <!-- stone path climbing into the tunnel -->
+  <path d="M640,470 L760,470 L1650,900 L860,900Z" fill="url(#path)"/>
+  <path d="M640,470 L760,470 L1650,900 L860,900Z" fill="#000" opacity=".12"/>
+  <!-- shade inside the tunnel -->
+  <path d="M680,505 L720,505 L1200,900 L1000,900Z" fill="#3a1a0e" opacity=".18" filter="url(#blur)"/>
+
+  <!-- the thousand torii (senbon torii), far to near -->
+  <use xlink:href="#torii" transform="translate(696,503) scale(.123)"/>
+  <use xlink:href="#torii" transform="translate(704,508.5) scale(.143)"/>
+  <use xlink:href="#torii" transform="translate(712.5,514.8) scale(.167)"/>
+  <use xlink:href="#torii" transform="translate(722.7,522.1) scale(.194)"/>
+  <use xlink:href="#torii" transform="translate(734.5,530.5) scale(.225)"/>
+  <use xlink:href="#torii" transform="translate(748.2,540.4) scale(.262)"/>
+  <use xlink:href="#torii" transform="translate(764.2,551.8) scale(.305)"/>
+  <use xlink:href="#torii" transform="translate(782.8,565.2) scale(.354)"/>
+  <use xlink:href="#torii" transform="translate(804.4,580.6) scale(.412)"/>
+  <use xlink:href="#torii" transform="translate(829.5,598.7) scale(.479)"/>
+  <use xlink:href="#torii" transform="translate(858.7,619.6) scale(.557)"/>
+  <use xlink:href="#torii" transform="translate(892.8,644) scale(.647)"/>
+  <use xlink:href="#torii" transform="translate(932.2,672.3) scale(.753)"/>
+  <use xlink:href="#torii" transform="translate(978.2,705.2) scale(.875)"/>
+  <use xlink:href="#torii" transform="translate(1031.6,743.5) scale(1.018)"/>
+  <use xlink:href="#torii" transform="translate(1093.8,788) scale(1.183)"/>
+  <use xlink:href="#torii" transform="translate(1166,839.8) scale(1.376)"/>
+  <use xlink:href="#torii" transform="translate(1250,900) scale(1.6)"/>
+
+  <!-- stone stand for votive lanterns -->
+  <g transform="translate(520,640)">
+    <rect x="-10" y="0" width="20" height="80" fill="#9d978b"/><rect x="-28" y="-28" width="56" height="30" fill="#aaa497"/>
+    <rect x="-16" y="-22" width="32" height="16" fill="#5a564e"/>
+    <path d="M-40,-28 L40,-28 L22,-48 L-22,-48Z" fill="#8e887c"/><circle cx="0" cy="-54" r="8" fill="#9d978b"/>
+  </g>
+
+  <!-- stone kitsune, messenger of Inari, with red bib -->
+  <g transform="translate(250,900)">
+    <rect x="-120" y="-110" width="240" height="110" fill="#8b867c"/>
+    <rect x="-132" y="-130" width="264" height="24" fill="#9e998e"/>
+    <path d="M-60,-130 C-70,-190 -40,-250 -10,-280 L-30,-330 L0,-300 L18,-305 L24,-345 L44,-292 C62,-270 62,-240 50,-220 C80,-190 90,-160 80,-130Z" fill="#a8a397"/>
+    <path d="M60,-140 C110,-160 130,-230 100,-280 C120,-230 100,-180 70,-160Z" fill="#9b968a"/>
+    <path d="M-30,-246 C0,-226 34,-226 52,-238 L42,-196 C18,-180 -12,-184 -30,-200Z" fill="#c8331d"/>
+    <path d="M-30,-246 C0,-226 34,-226 52,-238" fill="none" stroke="#7d1d0f" stroke-width="3"/>
+    <circle cx="6" cy="-286" r="3" fill="#4a463f"/><circle cx="30" cy="-288" r="3" fill="#4a463f"/>
+    <path d="M14,-270 L22,-266 L14,-262" fill="none" stroke="#4a463f" stroke-width="2"/>
+  </g>
+</svg>

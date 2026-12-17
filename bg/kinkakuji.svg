@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe0ec"/>
+      <stop offset="0.45" stop-color="#e6eef1"/>
+      <stop offset="1" stop-color="#f4efe2"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d7a68"/>
+      <stop offset="0.35" stop-color="#86a39a"/>
+      <stop offset="1" stop-color="#b8cdcb"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b8892a"/>
+      <stop offset="0.3" stop-color="#f3d37a"/>
+      <stop offset="0.55" stop-color="#e2b649"/>
+      <stop offset="0.8" stop-color="#f6dc8c"/>
+      <stop offset="1" stop-color="#a87a22"/>
+    </linearGradient>
+    <linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbe7a6"/>
+      <stop offset="1" stop-color="#c9982f"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a4535"/>
+      <stop offset="1" stop-color="#2c2019"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4efe2" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f4efe2" stop-opacity=".75"/>
+    </linearGradient>
+    <filter id="ripple" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.09" numOctaves="2" seed="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="1.2"/>
+    </filter>
+    <filter id="leaf" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="9" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="12"/>
+    </filter>
+    <filter id="haze"><feGaussianBlur stdDeviation="2"/></filter>
+    <clipPath id="waterClip"><rect x="0" y="610" width="1600" height="290"/></clipPath>
+
+    <!-- Japanese black pine -->
+    <g id="pine">
+      <path d="M0,0 C-4,-30 6,-55 -2,-80 C-8,-100 4,-118 0,-130" fill="none" stroke="#4a3426" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-2,-62 C-20,-70 -36,-68 -50,-78 M2,-95 C20,-100 34,-96 46,-106 M0,-118 C-14,-124 -22,-122 -30,-130" fill="none" stroke="#4a3426" stroke-width="3.5" stroke-linecap="round"/>
+      <g fill="#2f4b36">
+        <ellipse cx="-50" cy="-84" rx="30" ry="10"/><ellipse cx="46" cy="-112" rx="32" ry="10"/>
+        <ellipse cx="-28" cy="-136" rx="24" ry="9"/><ellipse cx="2" cy="-140" rx="26" ry="11"/>
+        <ellipse cx="18" cy="-74" rx="22" ry="8"/>
+      </g>
+      <g fill="#4e6d47" opacity=".8">
+        <ellipse cx="-52" cy="-88" rx="22" ry="5"/><ellipse cx="44" cy="-116" rx="24" ry="5"/>
+        <ellipse cx="0" cy="-145" rx="18" ry="5"/><ellipse cx="16" cy="-78" rx="15" ry="4"/>
+      </g>
+    </g>
+
+    <!-- forest behind the temple -->
+    <g id="forest" filter="url(#leaf)">
+      <path d="M0,610 L0,420 C60,380 120,400 170,370 C230,340 290,380 350,360 C420,330 480,370 540,350 C600,330 660,360 720,345 C780,330 840,352 900,330 C960,310 1020,340 1080,322 C1140,305 1200,335 1260,318 C1330,300 1390,340 1450,325 C1510,312 1560,340 1600,330 L1600,610Z" fill="#3e5b43"/>
+      <g fill="#4f7050">
+        <circle cx="60" cy="430" r="48"/><circle cx="150" cy="400" r="42"/><circle cx="260" cy="410" r="55"/><circle cx="380" cy="390" r="46"/>
+        <circle cx="470" cy="410" r="50"/><circle cx="600" cy="385" r="44"/><circle cx="700" cy="405" r="52"/><circle cx="820" cy="380" r="46"/>
+        <circle cx="1300" cy="370" r="50"/><circle cx="1400" cy="395" r="44"/><circle cx="1500" cy="372" r="52"/><circle cx="1580" cy="400" r="40"/>
+        <circle cx="900" cy="370" r="38"/><circle cx="1240" cy="360" r="40"/>
+      </g>
+      <g fill="#33503a">
+        <circle cx="110" cy="500" r="60"/><circle cx="320" cy="480" r="66"/><circle cx="540" cy="470" r="58"/><circle cx="760" cy="480" r="64"/>
+        <circle cx="960" cy="440" r="56"/><circle cx="1200" cy="430" r="58"/><circle cx="1380" cy="470" r="62"/><circle cx="1560" cy="480" r="58"/>
+      </g>
+      <g fill="#6a8a5c" opacity=".7">
+        <circle cx="210" cy="385" r="22"/><circle cx="430" cy="365" r="20"/><circle cx="660" cy="372" r="18"/><circle cx="1350" cy="350" r="22"/><circle cx="1460" cy="356" r="18"/>
+      </g>
+      <!-- a few autumn maples -->
+      <g fill="#b9553a" opacity=".85"><circle cx="420" cy="520" r="36"/><circle cx="470" cy="540" r="28"/><circle cx="1450" cy="530" r="32"/></g>
+      <g fill="#d98a3e" opacity=".85"><circle cx="390" cy="545" r="24"/><circle cx="1490" cy="550" r="24"/></g>
+      <rect x="0" y="560" width="1600" height="50" fill="#2d4533"/>
+    </g>
+
+    <!-- Kinkaku-ji, the Golden Pavilion -->
+    <g id="kk">
+      <!-- first floor: Hosui-in, natural wood and white plaster -->
+      <rect x="905" y="578" width="48" height="32" fill="#e9e1cf"/>
+      <path d="M898,580 L960,580 L955,573 L903,573Z" fill="url(#roof)"/>
+      <g stroke="#5a3d28" stroke-width="2"><line x1="910" y1="580" x2="910" y2="610"/><line x1="930" y1="580" x2="930" y2="610"/><line x1="948" y1="580" x2="948" y2="610"/></g>
+      <rect x="950" y="552" width="260" height="58" fill="#efe7d4"/>
+      <g fill="#7b5a3e">
+        <rect x="950" y="552" width="260" height="6"/>
+        <rect x="950" y="594" width="260" height="5"/>
+      </g>
+      <g stroke="#5a3d28" stroke-width="3">
+        <line x1="952" y1="552" x2="952" y2="610"/><line x1="984" y1="552" x2="984" y2="610"/><line x1="1016" y1="552" x2="1016" y2="610"/>
+        <line x1="1048" y1="552" x2="1048" y2="610"/><line x1="1080" y1="552" x2="1080" y2="610"/><line x1="1112" y1="552" x2="1112" y2="610"/>
+        <line x1="1144" y1="552" x2="1144" y2="610"/><line x1="1176" y1="552" x2="1176" y2="610"/><line x1="1208" y1="552" x2="1208" y2="610"/>
+      </g>
+      <g fill="#a98a65" opacity=".55"><rect x="986" y="560" width="28" height="32"/><rect x="1050" y="560" width="28" height="32"/><rect x="1114" y="560" width="28" height="32"/></g>
+      <rect x="940" y="604" width="280" height="6" fill="#3b2b20"/>
+      <path d="M915,553 L1245,553 L1232,545 Q1214,537 1194,534 L966,534 Q946,537 928,545Z" fill="url(#roof)"/>
+      <path d="M915,553 L1245,553" stroke="#c9a454" stroke-width="1.5"/>
+      <!-- second floor: Choon-do, gold leaf -->
+      <rect x="968" y="482" width="224" height="52" fill="url(#gold)"/>
+      <g stroke="#9b7020" stroke-width="2.2">
+        <line x1="970" y1="482" x2="970" y2="534"/><line x1="1006" y1="482" x2="1006" y2="534"/><line x1="1043" y1="482" x2="1043" y2="534"/>
+        <line x1="1080" y1="482" x2="1080" y2="534"/><line x1="1117" y1="482" x2="1117" y2="534"/><line x1="1154" y1="482" x2="1154" y2="534"/><line x1="1190" y1="482" x2="1190" y2="534"/>
+      </g>
+      <g fill="#a3781f" opacity=".45"><rect x="1010" y="488" width="29" height="26"/><rect x="1084" y="488" width="29" height="26"/><rect x="1121" y="488" width="29" height="26"/><rect x="974" y="488" width="28" height="26"/></g>
+      <rect x="960" y="518" width="240" height="4" fill="#c79a3a"/>
+      <g stroke="#b28432" stroke-width="1.4"><path d="M962,522 L962,534 M978,522 L978,534 M994,522 L994,534 M1010,522 L1010,534 M1026,522 L1026,534 M1042,522 L1042,534 M1058,522 L1058,534 M1074,522 L1074,534 M1090,522 L1090,534 M1106,522 L1106,534 M1122,522 L1122,534 M1138,522 L1138,534 M1154,522 L1154,534 M1170,522 L1170,534 M1186,522 L1186,534 M1198,522 L1198,534"/></g>
+      <path d="M938,484 L1222,484 L1209,476 Q1190,467 1168,463 L992,463 Q970,467 951,476Z" fill="url(#roof)"/>
+      <path d="M938,484 L1222,484" stroke="#e4c06a" stroke-width="1.6"/>
+      <!-- third floor: Kukkyo-cho, Zen-style with bell-shaped windows -->
+      <rect x="1030" y="422" width="100" height="41" fill="url(#gold)"/>
+      <g fill="#6b4a18" opacity=".75">
+        <path d="M1042,454 L1042,438 Q1042,428 1050,426 Q1058,428 1058,438 L1058,454Z"/>
+        <path d="M1102,454 L1102,438 Q1102,428 1110,426 Q1118,428 1118,438 L1118,454Z"/>
+      </g>
+      <rect x="1070" y="430" width="20" height="24" fill="#a3781f" opacity=".5"/>
+      <rect x="1024" y="454" width="112" height="3" fill="#c79a3a"/>
+      <path d="M998,424 Q1020,416 1040,405 Q1060,384 1080,366 Q1100,384 1120,405 Q1140,416 1162,424 L1150,428 L1010,428Z" fill="url(#roof)"/>
+      <path d="M998,424 Q1020,416 1040,405 Q1060,384 1080,366" fill="none" stroke="#6f5643" stroke-width="1.2"/>
+      <path d="M1010,428 L1150,428" stroke="#e4c06a" stroke-width="1.4"/>
+      <!-- finial and golden phoenix -->
+      <rect x="1077.5" y="352" width="5" height="16" fill="url(#goldV)"/>
+      <path d="M1080,352 C1072,346 1066,338 1070,330 C1074,336 1078,338 1080,336 C1082,332 1086,328 1092,330 C1088,334 1088,338 1092,340 C1098,338 1102,334 1104,328 C1104,338 1096,348 1086,352Z" fill="url(#goldV)" stroke="#9b7020" stroke-width=".8"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <!-- Kinugasa hill -->
+  <path d="M0,430 C150,330 320,280 520,300 C700,318 820,230 1000,220 C1180,210 1300,280 1440,270 C1520,265 1570,280 1600,290 L1600,610 L0,610Z" fill="#9db1a6" opacity=".65"/>
+  <path d="M0,470 C180,400 340,380 520,390 C700,400 880,320 1060,320 C1240,320 1380,380 1600,360 L1600,610 L0,610Z" fill="#7f9a86" opacity=".7"/>
+  <rect y="240" width="1600" height="200" fill="url(#mist)" filter="url(#haze)"/>
+
+  <use xlink:href="#forest"/>
+  <use xlink:href="#pine" transform="translate(870,612) scale(.95)"/>
+  <use xlink:href="#pine" transform="translate(1290,612) scale(1.1) rotate(4)"/>
+  <use xlink:href="#kk"/>
+
+  <!-- pond: Kyoko-chi, the mirror pond -->
+  <rect y="610" width="1600" height="290" fill="url(#water)"/>
+  <g clip-path="url(#waterClip)" opacity=".55" filter="url(#ripple)">
+    <use xlink:href="#forest" transform="translate(0,1220) scale(1,-1)"/>
+    <use xlink:href="#pine" transform="translate(870,608) scale(.95,-.95)"/>
+    <use xlink:href="#pine" transform="translate(1290,608) scale(1.1,-1.1)"/>
+    <use xlink:href="#kk" transform="translate(0,1220) scale(1,-1)"/>
+  </g>
+  <rect y="610" width="1600" height="290" fill="url(#water)" opacity=".28"/>
+  <g stroke="#e8f0ee" stroke-width="1.4" opacity=".55" stroke-linecap="round">
+    <path d="M980,640 L1180,640 M1010,660 L1150,660 M960,690 L1210,690 M1040,720 L1120,720 M300,700 L520,700 M1300,740 L1500,740 M600,770 L820,770 M200,820 L360,820 M1120,830 L1320,830"/>
+  </g>
+  <rect y="606" width="1600" height="8" fill="#2b3f30" opacity=".55"/>
+
+  <!-- islands with pines and rocks (Ashiwara-jima) -->
+  <g>
+    <ellipse cx="760" cy="660" rx="150" ry="20" fill="#56684f"/>
+    <ellipse cx="760" cy="652" rx="130" ry="16" fill="#6f8a5c"/>
+    <g fill="#8d8a80"><ellipse cx="690" cy="655" rx="22" ry="11"/><ellipse cx="830" cy="658" rx="18" ry="9"/><ellipse cx="760" cy="664" rx="14" ry="7"/></g>
+    <use xlink:href="#pine" transform="translate(720,652) scale(.8)"/>
+    <use xlink:href="#pine" transform="translate(800,654) scale(.62) rotate(-6)"/>
+    <ellipse cx="1420" cy="672" rx="90" ry="14" fill="#56684f"/>
+    <ellipse cx="1420" cy="666" rx="74" ry="11" fill="#6f8a5c"/>
+    <ellipse cx="1390" cy="668" rx="16" ry="8" fill="#8d8a80"/>
+    <use xlink:href="#pine" transform="translate(1430,666) scale(.55) rotate(5)"/>
+    <ellipse cx="560" cy="690" rx="28" ry="9" fill="#8d8a80"/><ellipse cx="560" cy="686" rx="20" ry="5" fill="#6f8a5c"/>
+    <ellipse cx="1220" cy="700" rx="24" ry="8" fill="#8d8a80"/>
+  </g>
+
+  <!-- garden shore, foreground -->
+  <path d="M0,780 C120,760 220,770 320,800 C400,822 460,860 520,900 L0,900Z" fill="#5f7a50"/>
+  <path d="M0,800 C110,786 210,796 300,820 C360,836 420,866 460,900 L0,900Z" fill="#7a945f"/>
+  <g fill="#9a978c"><ellipse cx="230" cy="812" rx="46" ry="18"/><ellipse cx="320" cy="840" rx="30" ry="12"/><ellipse cx="120" cy="806" rx="26" ry="10"/></g>
+  <!-- stone lantern -->
+  <g transform="translate(150,800)">
+    <rect x="-8" y="-60" width="16" height="60" fill="#a6a296"/>
+    <rect x="-22" y="-82" width="44" height="22" fill="#b4b0a4"/>
+    <rect x="-12" y="-78" width="24" height="12" fill="#5d5a52"/>
+    <path d="M-34,-82 L34,-82 L18,-100 L-18,-100Z" fill="#9b978b"/>
+    <circle cx="0" cy="-106" r="7" fill="#a6a296"/>
+    <rect x="-20" y="-6" width="40" height="8" fill="#8f8b80"/>
+  </g>
+  <path d="M1600,800 C1500,790 1420,808 1340,840 C1290,860 1250,880 1230,900 L1600,900Z" fill="#5f7a50"/>
+  <path d="M1600,820 C1510,814 1440,830 1370,858 C1330,874 1300,890 1290,900 L1600,900Z" fill="#7a945f"/>
+  <!-- maple branch, top left -->
+  <g fill="none" stroke="#4a3426" stroke-linecap="round">
+    <path d="M-20,60 C80,80 160,110 230,160 C270,190 300,220 320,250" stroke-width="7"/>
+    <path d="M150,105 C170,70 200,50 240,40 M230,160 C260,150 300,150 330,140" stroke-width="3"/>
+  </g>
+  <g filter="url(#leaf)">
+    <g fill="#c4472e"><circle cx="240" cy="40" r="26"/><circle cx="330" cy="140" r="30"/><circle cx="320" cy="250" r="24"/><circle cx="60" cy="70" r="28"/></g>
+    <g fill="#e07a36"><circle cx="200" cy="80" r="22"/><circle cx="280" cy="190" r="20"/><circle cx="120" cy="96" r="20"/></g>
+    <g fill="#e9a24a" opacity=".85"><circle cx="270" cy="30" r="14"/><circle cx="350" cy="170" r="14"/></g>
+  </g>
+</svg>

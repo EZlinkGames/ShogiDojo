@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8ee"/><stop offset="1" stop-color="#f1efe6"/></linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7a678"/><stop offset=".6" stop-color="#b89064"/><stop offset="1" stop-color="#a27a52"/></linearGradient>
+    <linearGradient id="gravel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dedbd0"/><stop offset="1" stop-color="#ecebe4"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a573c"/><stop offset="1" stop-color="#4f3624"/></linearGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f8b82"/><stop offset=".5" stop-color="#6a665e"/><stop offset="1" stop-color="#4a4640"/></linearGradient>
+    <linearGradient id="rock2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9d9385"/><stop offset="1" stop-color="#5a5248"/></linearGradient>
+    <filter id="stain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="4" seed="8" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .12  0 0 0 .9 -.25"/>
+    </filter>
+    <filter id="leaf" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14"/>
+    </filter>
+    <filter id="moss" x="-10%" y="-30%" width="120%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="6" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+
+  <!-- trees beyond the wall: weeping cherry on the left, pines and maples -->
+  <g filter="url(#leaf)">
+    <g fill="#4c6b44"><ellipse cx="700" cy="250" rx="320" ry="120"/><ellipse cx="1100" cy="230" rx="300" ry="130"/><ellipse cx="1450" cy="260" rx="220" ry="140"/></g>
+    <g fill="#668856"><ellipse cx="820" cy="210" rx="160" ry="70"/><ellipse cx="1250" cy="200" rx="170" ry="70"/></g>
+    <g fill="#b9573a" opacity=".85"><ellipse cx="1420" cy="230" rx="110" ry="70"/><ellipse cx="1520" cy="280" rx="80" ry="50"/></g>
+    <g fill="#e8a34c" opacity=".7"><ellipse cx="1360" cy="270" rx="60" ry="36"/></g>
+    <g fill="#efc3cf"><ellipse cx="260" cy="200" rx="260" ry="150"/><ellipse cx="420" cy="260" rx="160" ry="90"/></g>
+    <g fill="#f6d9e0"><ellipse cx="200" cy="160" rx="150" ry="80"/><ellipse cx="380" cy="230" rx="100" ry="50"/></g>
+  </g>
+  <!-- weeping branches spilling over the wall -->
+  <g fill="none" stroke="#f0bccb" stroke-width="5" stroke-linecap="round" opacity=".9">
+    <path d="M120,200 C110,260 120,320 112,360"/><path d="M200,220 C196,280 206,330 198,372"/><path d="M290,230 C292,290 284,330 290,368"/>
+    <path d="M370,250 C372,300 366,340 372,362"/><path d="M450,260 C456,300 450,330 456,350"/>
+  </g>
+  <path d="M160,330 C170,250 210,180 260,120" fill="none" stroke="#5a4232" stroke-width="10"/>
+
+  <!-- oil-earthen wall with tiled cap -->
+  <rect x="0" y="326" width="1600" height="146" fill="url(#wall)"/>
+  <rect x="0" y="326" width="1600" height="146" filter="url(#stain)" opacity=".8"/>
+  <rect x="0" y="464" width="1600" height="10" fill="#6d665c"/>
+  <path d="M0,312 L1600,312 L1600,330 L0,330Z" fill="#4a4846"/>
+  <path d="M0,300 L1600,300 L1600,314 L0,314Z" fill="#62605d"/>
+  <g stroke="#3a3836" stroke-width="2" opacity=".6">
+    <path d="M20,300 L20,330 M60,300 L60,330 M100,300 L100,330 M140,300 L140,330 M180,300 L180,330 M220,300 L220,330 M260,300 L260,330 M300,300 L300,330 M340,300 L340,330 M380,300 L380,330 M420,300 L420,330 M460,300 L460,330 M500,300 L500,330 M540,300 L540,330 M580,300 L580,330 M620,300 L620,330 M660,300 L660,330 M700,300 L700,330 M740,300 L740,330 M780,300 L780,330 M820,300 L820,330 M860,300 L860,330 M900,300 L900,330 M940,300 L940,330 M980,300 L980,330 M1020,300 L1020,330 M1060,300 L1060,330 M1100,300 L1100,330 M1140,300 L1140,330 M1180,300 L1180,330 M1220,300 L1220,330 M1260,300 L1260,330 M1300,300 L1300,330 M1340,300 L1340,330 M1380,300 L1380,330 M1420,300 L1420,330 M1460,300 L1460,330 M1500,300 L1500,330 M1540,300 L1540,330 M1580,300 L1580,330"/>
+  </g>
+
+  <!-- raked white gravel (karesansui) -->
+  <rect x="0" y="474" width="1600" height="340" fill="url(#gravel)"/>
+  <g stroke="#c6c1b2" stroke-width="2" fill="none">
+    <path d="M0,484 L1600,484 M0,492 L1600,492 M0,501 L1600,501 M0,511 L1600,511 M0,522 L1600,522 M0,534 L1600,534 M0,547 L1600,547 M0,561 L1600,561 M0,576 L1600,576 M0,592 L1600,592 M0,609 L1600,609 M0,627 L1600,627 M0,646 L1600,646 M0,666 L1600,666 M0,687 L1600,687 M0,709 L1600,709 M0,732 L1600,732 M0,756 L1600,756 M0,781 L1600,781 M0,806 L1600,806"/>
+  </g>
+
+  <!-- five islands of stones (5-2-3-2-3) with raked ripples and moss -->
+  <g>
+    <!-- group 1 : five stones -->
+    <ellipse cx="330" cy="604" rx="230" ry="78" fill="#e4e1d7"/>
+    <g fill="none" stroke="#c6c1b2" stroke-width="2"><ellipse cx="330" cy="604" rx="225" ry="74"/><ellipse cx="330" cy="604" rx="200" ry="62"/><ellipse cx="330" cy="604" rx="176" ry="50"/></g>
+    <ellipse cx="330" cy="606" rx="150" ry="36" fill="#6b8a4c" filter="url(#moss)"/>
+    <path d="M220,612 L232,560 L262,540 L290,552 L300,612Z" fill="url(#rock)"/>
+    <path d="M300,614 L312,520 L336,500 L360,516 L372,560 L378,614Z" fill="url(#rock2)"/>
+    <path d="M376,614 L388,584 L412,576 L430,592 L436,614Z" fill="url(#rock)"/>
+    <path d="M196,614 L204,598 L222,594 L230,614Z" fill="url(#rock2)"/>
+    <path d="M436,614 L444,602 L462,600 L468,614Z" fill="url(#rock)"/>
+    <!-- group 2 : two stones -->
+    <ellipse cx="640" cy="544" rx="138" ry="44" fill="#e4e1d7"/>
+    <g fill="none" stroke="#c6c1b2" stroke-width="2"><ellipse cx="640" cy="544" rx="134" ry="42"/><ellipse cx="640" cy="544" rx="112" ry="33"/><ellipse cx="640" cy="544" rx="92" ry="25"/></g>
+    <ellipse cx="640" cy="546" rx="70" ry="17" fill="#6b8a4c" filter="url(#moss)"/>
+    <path d="M592,552 L604,512 L628,500 L648,514 L654,552Z" fill="url(#rock2)"/>
+    <path d="M652,552 L660,532 L680,526 L694,552Z" fill="url(#rock)"/>
+    <!-- group 3 : three stones -->
+    <ellipse cx="860" cy="636" rx="182" ry="60" fill="#e4e1d7"/>
+    <g fill="none" stroke="#c6c1b2" stroke-width="2"><ellipse cx="860" cy="636" rx="178" ry="57"/><ellipse cx="860" cy="636" rx="152" ry="46"/><ellipse cx="860" cy="636" rx="127" ry="36"/></g>
+    <ellipse cx="860" cy="638" rx="100" ry="25" fill="#6b8a4c" filter="url(#moss)"/>
+    <path d="M790,646 L800,596 L830,580 L856,598 L862,646Z" fill="url(#rock)"/>
+    <path d="M862,646 L874,616 L898,608 L916,646Z" fill="url(#rock2)"/>
+    <path d="M916,646 L922,632 L940,630 L948,646Z" fill="url(#rock)"/>
+    <!-- group 4 : two stones -->
+    <ellipse cx="1100" cy="554" rx="138" ry="44" fill="#e4e1d7"/>
+    <g fill="none" stroke="#c6c1b2" stroke-width="2"><ellipse cx="1100" cy="554" rx="134" ry="42"/><ellipse cx="1100" cy="554" rx="112" ry="33"/><ellipse cx="1100" cy="554" rx="92" ry="25"/></g>
+    <ellipse cx="1100" cy="556" rx="70" ry="17" fill="#6b8a4c" filter="url(#moss)"/>
+    <path d="M1056,562 L1066,534 L1090,524 L1104,562Z" fill="url(#rock)"/>
+    <path d="M1104,562 L1112,520 L1132,508 L1148,526 L1150,562Z" fill="url(#rock2)"/>
+    <!-- group 5 : three stones -->
+    <ellipse cx="1350" cy="636" rx="190" ry="62" fill="#e4e1d7"/>
+    <g fill="none" stroke="#c6c1b2" stroke-width="2"><ellipse cx="1350" cy="636" rx="186" ry="59"/><ellipse cx="1350" cy="636" rx="160" ry="48"/><ellipse cx="1350" cy="636" rx="134" ry="38"/></g>
+    <ellipse cx="1350" cy="638" rx="110" ry="27" fill="#6b8a4c" filter="url(#moss)"/>
+    <path d="M1270,646 L1280,614 L1304,604 L1318,646Z" fill="url(#rock2)"/>
+    <path d="M1318,646 L1330,570 L1356,556 L1382,574 L1392,646Z" fill="url(#rock)"/>
+    <path d="M1392,646 L1400,622 L1424,618 L1436,646Z" fill="url(#rock2)"/>
+  </g>
+  <!-- stone border of the garden -->
+  <rect x="0" y="808" width="1600" height="10" fill="#9a958a"/>
+
+  <!-- wooden veranda (engawa) of the abbot's hall -->
+  <path d="M0,818 L1600,818 L1600,900 L0,900Z" fill="url(#wood)"/>
+  <g stroke="#3d2a1c" stroke-width="2" opacity=".7"><path d="M0,836 L1600,836 M0,858 L1600,858 M0,884 L1600,884"/></g>
+  <g stroke="#a07a58" stroke-width="1" opacity=".5"><path d="M0,822 L1600,822 M0,840 L1600,840 M0,862 L1600,862"/></g>
+  <!-- eave framing the view -->
+  <path d="M0,0 L1600,0 L1600,46 L0,46Z" fill="#3b2a1f"/>
+  <path d="M0,46 L1600,46 L1600,54 L0,54Z" fill="#5a4230"/>
+  <g fill="#2e2018"><rect x="40" y="0" width="12" height="60"/><rect x="160" y="0" width="12" height="60"/><rect x="280" y="0" width="12" height="60"/><rect x="400" y="0" width="12" height="60"/><rect x="520" y="0" width="12" height="60"/><rect x="640" y="0" width="12" height="60"/><rect x="760" y="0" width="12" height="60"/><rect x="880" y="0" width="12" height="60"/><rect x="1000" y="0" width="12" height="60"/><rect x="1120" y="0" width="12" height="60"/><rect x="1240" y="0" width="12" height="60"/><rect x="1360" y="0" width="12" height="60"/><rect x="1480" y="0" width="12" height="60"/></g>
+</svg>

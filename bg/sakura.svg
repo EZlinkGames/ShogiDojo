@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f1f2"/>
+      <stop offset="0.55" stop-color="#f9ecee"/>
+      <stop offset="1" stop-color="#f3dfe3"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="mid" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <filter id="bark" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9 0.08" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5"/>
+    </filter>
+    <radialGradient id="petal" cx="0.5" cy="1" r="1.05">
+      <stop offset="0" stop-color="#e9879d"/>
+      <stop offset="0.35" stop-color="#f6c3cf"/>
+      <stop offset="0.8" stop-color="#fde9ee"/>
+      <stop offset="1" stop-color="#fff6f8"/>
+    </radialGradient>
+    <radialGradient id="petal2" cx="0.5" cy="1" r="1.05">
+      <stop offset="0" stop-color="#d9718a"/>
+      <stop offset="0.4" stop-color="#f1b1c1"/>
+      <stop offset="1" stop-color="#fbe3ea"/>
+    </radialGradient>
+    <path id="p" d="M0,0 C-8,-5 -10,-15 -5.5,-21 C-3.5,-23.5 -1.5,-22.5 0,-19.5 C1.5,-22.5 3.5,-23.5 5.5,-21 C10,-15 8,-5 0,0Z"/>
+    <g id="flower">
+      <g fill="url(#petal)" stroke="#e7a7b6" stroke-width=".5">
+        <use xlink:href="#p"/><use xlink:href="#p" transform="rotate(72)"/><use xlink:href="#p" transform="rotate(144)"/>
+        <use xlink:href="#p" transform="rotate(216)"/><use xlink:href="#p" transform="rotate(288)"/>
+      </g>
+      <circle r="4.2" fill="#c9506d" opacity=".55"/>
+      <g stroke="#b44a62" stroke-width=".8" stroke-linecap="round">
+        <path d="M0 0 L0 -8M0 0 L6 -5M0 0 L7 2M0 0 L3 7M0 0 L-4 7M0 0 L-7 2M0 0 L-6 -5M0 0 L-3 -8M0 0 L4 -7"/>
+      </g>
+      <g fill="#f4cf64">
+        <circle cx="0" cy="-8.5" r="1.2"/><circle cx="6.3" cy="-5.4" r="1.2"/><circle cx="7.5" cy="2.1" r="1.2"/><circle cx="3.2" cy="7.5" r="1.2"/>
+        <circle cx="-4.3" cy="7.4" r="1.2"/><circle cx="-7.5" cy="2.1" r="1.2"/><circle cx="-6.3" cy="-5.4" r="1.2"/><circle cx="-3.2" cy="-8.5" r="1.2"/><circle cx="4.3" cy="-7.4" r="1.2"/>
+      </g>
+    </g>
+    <g id="flowerB">
+      <g fill="url(#petal2)" stroke="#df97a9" stroke-width=".5">
+        <use xlink:href="#p" transform="rotate(20)"/><use xlink:href="#p" transform="rotate(92)"/><use xlink:href="#p" transform="rotate(164)"/>
+        <use xlink:href="#p" transform="rotate(236)"/><use xlink:href="#p" transform="rotate(308)"/>
+      </g>
+      <circle r="4" fill="#b8435f" opacity=".6"/>
+      <g fill="#f2c95a"><circle cx="2" cy="-6" r="1.1"/><circle cx="6" cy="1" r="1.1"/><circle cx="1" cy="6" r="1.1"/><circle cx="-5" cy="3" r="1.1"/><circle cx="-5" cy="-4" r="1.1"/></g>
+    </g>
+    <!-- flower seen from the side -->
+    <g id="side">
+      <path d="M0,0 C-10,-6 -14,-18 -9,-24 C-4,-20 -2,-12 0,-8 C2,-12 4,-20 9,-24 C14,-18 10,-6 0,0Z" fill="url(#petal)" stroke="#e7a7b6" stroke-width=".5"/>
+      <path d="M0,0 C-4,-6 -3,-18 0,-22 C3,-18 4,-6 0,0Z" fill="#fbdde5" stroke="#e7a7b6" stroke-width=".4"/>
+      <path d="M0,0 L0,9" stroke="#7a4b3a" stroke-width="1.6"/>
+      <path d="M-4,4 Q0,9 4,4" fill="#8e3c4c"/>
+    </g>
+    <g id="bud"><path d="M0,8 L0,0" stroke="#6d4636" stroke-width="1.4"/><ellipse cx="0" cy="-4" rx="4" ry="6.5" fill="#e48aa0"/><path d="M-4,1 Q0,5 4,1 L3,4 Q0,7 -3,4Z" fill="#8a3b4a"/></g>
+    <path id="fp" d="M0,0 C-6,-4 -7,-11 -4,-15 C-2.5,-16.5 -1,-16 0,-14 C1,-16 2.5,-16.5 4,-15 C7,-11 6,-4 0,0Z"/>
+    <g id="cluster">
+      <use xlink:href="#flower" transform="translate(0,0) scale(1.1)"/>
+      <use xlink:href="#flowerB" transform="translate(26,-10) rotate(25) scale(.95)"/>
+      <use xlink:href="#side" transform="translate(-22,-14) rotate(-35) scale(.9)"/>
+      <use xlink:href="#flower" transform="translate(14,22) rotate(50) scale(.9)"/>
+      <use xlink:href="#bud" transform="translate(-14,20) rotate(-150)"/>
+      <use xlink:href="#side" transform="translate(36,14) rotate(70) scale(.8)"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+
+  <!-- distant blossoms, out of focus -->
+  <g filter="url(#soft)" opacity=".7">
+    <circle cx="120" cy="520" r="120" fill="#f4c6d1"/>
+    <circle cx="330" cy="700" r="150" fill="#f7d3dc"/>
+    <circle cx="1480" cy="560" r="140" fill="#f4c6d1"/>
+    <circle cx="1260" cy="760" r="160" fill="#f8d9e0"/>
+    <circle cx="820" cy="880" r="190" fill="#f8dde3"/>
+    <circle cx="620" cy="80" r="90" fill="#f7d3dc"/>
+    <circle cx="1000" cy="60" r="80" fill="#f5cbd5"/>
+  </g>
+  <g filter="url(#mid)" opacity=".55">
+    <use xlink:href="#cluster" transform="translate(240,470) scale(1.6)"/>
+    <use xlink:href="#cluster" transform="translate(1390,450) scale(1.5) rotate(40)"/>
+    <use xlink:href="#cluster" transform="translate(1120,820) scale(1.8) rotate(-20)"/>
+    <use xlink:href="#cluster" transform="translate(470,840) scale(1.7) rotate(60)"/>
+  </g>
+
+  <!-- left branch -->
+  <g fill="none" stroke-linecap="round" filter="url(#bark)">
+    <path d="M-40,40 C120,90 230,150 360,170 C470,186 560,230 640,300" stroke="#3f2a22" stroke-width="22"/>
+    <path d="M-40,40 C120,90 230,150 360,170 C470,186 560,230 640,300" stroke="#5b3f33" stroke-width="9" opacity=".6" transform="translate(0,-4)"/>
+    <path d="M360,170 C420,140 470,90 520,70" stroke="#3f2a22" stroke-width="10"/>
+    <path d="M520,70 C560,55 600,58 640,40" stroke="#46302a" stroke-width="5"/>
+    <path d="M640,300 C670,330 690,370 700,410" stroke="#46302a" stroke-width="7"/>
+    <path d="M540,240 C580,250 640,250 700,232" stroke="#46302a" stroke-width="6"/>
+    <path d="M200,125 C220,190 210,250 240,310" stroke="#3f2a22" stroke-width="9"/>
+    <path d="M240,310 C255,345 250,380 270,410" stroke="#4b342b" stroke-width="4"/>
+    <path d="M120,90 C110,150 70,190 60,250" stroke="#46302a" stroke-width="6"/>
+  </g>
+  <g>
+    <use xlink:href="#cluster" transform="translate(520,72) rotate(-10)"/>
+    <use xlink:href="#cluster" transform="translate(636,40) rotate(30) scale(.85)"/>
+    <use xlink:href="#cluster" transform="translate(440,170) rotate(80) scale(1.05)"/>
+    <use xlink:href="#cluster" transform="translate(600,262) rotate(-40)"/>
+    <use xlink:href="#cluster" transform="translate(700,236) rotate(15) scale(.9)"/>
+    <use xlink:href="#cluster" transform="translate(700,410) rotate(110) scale(.95)"/>
+    <use xlink:href="#cluster" transform="translate(660,340) rotate(-80) scale(.8)"/>
+    <use xlink:href="#cluster" transform="translate(300,150) rotate(-120) scale(.9)"/>
+    <use xlink:href="#cluster" transform="translate(240,310) rotate(160)"/>
+    <use xlink:href="#cluster" transform="translate(270,410) rotate(60) scale(.85)"/>
+    <use xlink:href="#cluster" transform="translate(212,220) rotate(-60) scale(.8)"/>
+    <use xlink:href="#cluster" transform="translate(60,250) rotate(140) scale(.9)"/>
+    <use xlink:href="#cluster" transform="translate(110,120) rotate(20) scale(.85)"/>
+    <use xlink:href="#cluster" transform="translate(30,60) rotate(-30) scale(.9)"/>
+    <use xlink:href="#cluster" transform="translate(370,110) rotate(200) scale(.8)"/>
+    <use xlink:href="#flower" transform="translate(560,200) rotate(10) scale(1.2)"/>
+    <use xlink:href="#side" transform="translate(500,232) rotate(160)"/>
+    <use xlink:href="#bud" transform="translate(720,440) rotate(170)"/>
+    <use xlink:href="#flowerB" transform="translate(160,170) rotate(40) scale(1.1)"/>
+  </g>
+
+  <!-- right branch -->
+  <g fill="none" stroke-linecap="round" filter="url(#bark)">
+    <path d="M1650,140 C1520,170 1420,230 1330,250 C1240,270 1170,320 1110,380" stroke="#3f2a22" stroke-width="20"/>
+    <path d="M1650,140 C1520,170 1420,230 1330,250 C1240,270 1170,320 1110,380" stroke="#5b3f33" stroke-width="8" opacity=".6" transform="translate(0,-4)"/>
+    <path d="M1330,250 C1290,210 1260,160 1210,130" stroke="#3f2a22" stroke-width="9"/>
+    <path d="M1210,130 C1180,112 1140,110 1100,96" stroke="#46302a" stroke-width="4.5"/>
+    <path d="M1460,205 C1470,270 1450,320 1470,380" stroke="#3f2a22" stroke-width="8"/>
+    <path d="M1470,380 C1478,420 1470,450 1488,480" stroke="#4b342b" stroke-width="4"/>
+    <path d="M1110,380 C1090,410 1080,440 1076,470" stroke="#46302a" stroke-width="5"/>
+    <path d="M1560,160 C1570,110 1600,80 1620,40" stroke="#46302a" stroke-width="6"/>
+  </g>
+  <g>
+    <use xlink:href="#cluster" transform="translate(1210,130) rotate(200)"/>
+    <use xlink:href="#cluster" transform="translate(1100,96) rotate(150) scale(.85)"/>
+    <use xlink:href="#cluster" transform="translate(1270,250) rotate(-100)"/>
+    <use xlink:href="#cluster" transform="translate(1150,330) rotate(40) scale(.95)"/>
+    <use xlink:href="#cluster" transform="translate(1076,470) rotate(100) scale(.85)"/>
+    <use xlink:href="#cluster" transform="translate(1400,230) rotate(-20) scale(.9)"/>
+    <use xlink:href="#cluster" transform="translate(1470,380) rotate(120)"/>
+    <use xlink:href="#cluster" transform="translate(1488,480) rotate(30) scale(.85)"/>
+    <use xlink:href="#cluster" transform="translate(1455,300) rotate(-140) scale(.8)"/>
+    <use xlink:href="#cluster" transform="translate(1560,160) rotate(-60) scale(.9)"/>
+    <use xlink:href="#cluster" transform="translate(1620,40) rotate(10) scale(.9)"/>
+    <use xlink:href="#cluster" transform="translate(1530,230) rotate(80) scale(.8)"/>
+    <use xlink:href="#flower" transform="translate(1180,290) rotate(-15) scale(1.25)"/>
+    <use xlink:href="#side" transform="translate(1340,290) rotate(200)"/>
+    <use xlink:href="#bud" transform="translate(1060,490) rotate(190)"/>
+    <use xlink:href="#flowerB" transform="translate(1380,190) scale(1.1)"/>
+  </g>
+
+  <!-- falling petals -->
+  <g fill="url(#petal)" stroke="#e7a7b6" stroke-width=".4" opacity=".9">
+    <use xlink:href="#fp" transform="translate(820,180) rotate(30)"/>
+    <use xlink:href="#fp" transform="translate(900,320) rotate(-60) scale(.8)"/>
+    <use xlink:href="#fp" transform="translate(760,450) rotate(110) scale(1.1,.6)"/>
+    <use xlink:href="#fp" transform="translate(980,540) rotate(200) scale(.9)"/>
+    <use xlink:href="#fp" transform="translate(860,640) rotate(80) scale(1,.5)"/>
+    <use xlink:href="#fp" transform="translate(720,720) rotate(-20) scale(.85)"/>
+    <use xlink:href="#fp" transform="translate(1020,760) rotate(150) scale(.7)"/>
+    <use xlink:href="#fp" transform="translate(560,560) rotate(60) scale(1,.7)"/>
+    <use xlink:href="#fp" transform="translate(420,640) rotate(-110) scale(.9)"/>
+    <use xlink:href="#fp" transform="translate(300,560) rotate(10) scale(.8,.5)"/>
+    <use xlink:href="#fp" transform="translate(160,700) rotate(240) scale(1)"/>
+    <use xlink:href="#fp" transform="translate(1200,600) rotate(-40) scale(.9)"/>
+    <use xlink:href="#fp" transform="translate(1330,700) rotate(90) scale(1,.6)"/>
+    <use xlink:href="#fp" transform="translate(1440,620) rotate(170) scale(.8)"/>
+    <use xlink:href="#fp" transform="translate(1540,780) rotate(20) scale(1.1)"/>
+    <use xlink:href="#fp" transform="translate(940,120) rotate(-90) scale(.7,.5)"/>
+    <use xlink:href="#fp" transform="translate(1000,230) rotate(45) scale(.8)"/>
+    <use xlink:href="#fp" transform="translate(640,520) rotate(190) scale(.75)"/>
+    <use xlink:href="#fp" transform="translate(1280,480) rotate(-150) scale(.85,.55)"/>
+    <use xlink:href="#fp" transform="translate(80,820) rotate(70) scale(.9)"/>
+    <use xlink:href="#fp" transform="translate(600,860) rotate(-30) scale(1,.6)"/>
+    <use xlink:href="#fp" transform="translate(1100,860) rotate(120) scale(.9)"/>
+  </g>
+</svg>
