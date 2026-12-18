@@ -196,6 +196,8 @@ form input:focus{outline:2px solid rgba(194,59,34,.35);border-color:var(--shu)}
 .net-status i{width:9px;height:9px;border-radius:50%;background:#b9b3a6}
 .net-status.up i{background:#5f9a4a;box-shadow:0 0 0 3px rgba(95,154,74,.2)}
 .net-status.down i{background:var(--shu);animation:pulse 1s infinite}
+.imag-what{font-size:12px}
+.cp-row .imag-what{flex-basis:auto;margin-left:0}
 .reg-only{display:none}
 form label.remember{display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--sumi)}
 form label.remember input{display:inline-block;width:18px;height:18px;margin:0}

@@ -77,16 +77,35 @@
   function show(id) {
     $$('.screen').forEach((s) => s.classList.remove('active'));
     $('#scr-' + id).classList.add('active');
+    if (id !== 'game') $('#logoutBtn').style.display = me ? '' : 'none';
     if (id === 'menu') renderMenu();
     if (id === 'bots') renderBots();
     if (id === 'settings') renderSettings();
     if (id === 'learn') renderPath();
+    if (id === 'bots' || id === 'online') renderImag();
     window.scrollTo(0, 0);
   }
   function go(target) {
-    if (target === 'local') return startGame('local');
+    if (target === 'local') { renderImag(); $('#localModal').classList.add('on'); return; }
     show(target);
   }
+  // Quick "Imaginary pieces" switch shown before every game (same setting as in Settings)
+  function renderImag() {
+    if (!me) return;
+    const s = settings(), on = !!s.extraPieces;
+    const names = [];
+    if (s.samurai) names.push('Samurai 侍将');
+    if (s.customOn && s.custom) names.push(`${s.custom.name} ${s.custom.kanji}`);
+    const what = !on ? 'Standard shogi' : names.length ? 'With ' + names.join(' and ') : 'On, but no piece chosen yet: pick one in Settings → Other';
+    $$('[data-imag]').forEach((seg) => seg.querySelectorAll('button').forEach((b) => b.classList.toggle('on', (b.dataset.v === '1') === on)));
+    $$('.imag-what').forEach((el) => (el.textContent = what));
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-imag] button'); if (!b) return;
+    setSetting('extraPieces', b.dataset.v === '1'); renderImag();
+  });
+  $('#localBack').addEventListener('click', () => $('#localModal').classList.remove('on'));
+  $('#localStart').addEventListener('click', () => { $('#localModal').classList.remove('on'); startGame('local'); });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-go]');
     if (b) go(b.dataset.go);
@@ -389,6 +408,10 @@
     k.scrollTop = k.scrollHeight;
     if (game.mode === 'letter') $('#letterOut').value = encodeGame();
     if (game.mode === 'online') renderNet();
+    // two players on one screen: no leaving halfway (resign ends the game instead)
+    const lockIn = game.mode === 'local' && !game.over && $('#scr-game').classList.contains('active');
+    $('#leaveBtn').style.display = lockIn ? 'none' : '';
+    $('#logoutBtn').style.display = lockIn || !me ? 'none' : '';
     updateClocks();
   }
 
@@ -541,6 +564,21 @@
   });
   $('#undoBtn').addEventListener('click', () => {
     if (!game || !game.moves.length) return;
+    if (game.mode === 'local') return askTakeBack();
+    doUndo();
+  });
+  // Two players on one screen: the opponent must agree to a take-back (待った)
+  function askTakeBack() {
+    const nm = names();
+    const asker = game.pos.side ^ 1, other = game.pos.side; // the player who just moved asks
+    $('#tbText').textContent = `${asker === 0 ? '☗' : '☖'} ${nm[asker]} wants to take back their last move. ${other === 0 ? '☗' : '☖'} ${nm[other]}, do you allow it?`;
+    $('#takebackModal').classList.add('on');
+  }
+  function closeTakeBack() { $('#takebackModal').classList.remove('on'); }
+  $('#tbYes').addEventListener('click', () => { closeTakeBack(); if (game && game.moves.length) doUndo(); });
+  $('#tbNo').addEventListener('click', closeTakeBack);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#takebackModal').classList.contains('on')) closeTakeBack(); });
+  function doUndo() {
     cancelBot();
     let n = 1;
     if (game.mode === 'bot') { n = game.pos.side === game.human ? 2 : 1; }
@@ -549,7 +587,7 @@
     if (game.clock) game.clock.turnStart = Date.now();
     if (game.mode === 'local' && settings().autoFlip) { clearTimeout(flipTimer); game.flip = game.pos.side === 1; }
     render(); maybeBot();
-  });
+  }
 
   function replay(ms) {
     const g = game;
@@ -1350,7 +1388,43 @@
   });
 
   // ---------- Boot ----------
+  // Hand-off from another app (e.g. Sakura Box): localStorage "sakurabox.handoff" = { game, name, at }.
+  // Valid only for game "shogi" and when less than 2 minutes old; it is removed as soon as it is read.
+  function readHandoff() {
+    let raw = null;
+    try { raw = localStorage.getItem('sakurabox.handoff'); } catch (e) { return null; }
+    if (!raw) return null;
+    let h; try { h = JSON.parse(raw); } catch (e) { return null; }
+    if (!h || typeof h !== 'object' || h.game !== 'shogi') return null;
+    let at = typeof h.at === 'number' ? h.at : (/^\d+$/.test(String(h.at)) ? +h.at : Date.parse(h.at));
+    if (!isFinite(at)) return null;
+    if (at < 1e12) at *= 1000; // accept seconds as well as milliseconds
+    const age = Date.now() - at;
+    if (age >= 120000 || age < -60000) return null; // too old (or clock far in the future)
+    try { localStorage.removeItem('sakurabox.handoff'); } catch (e) { }
+    return { name: typeof h.name === 'string' ? h.name.trim().slice(0, 20) : '' };
+  }
+  const handoff = readHandoff();
+  function showSignInFor(name) {
+    show('auth');
+    registering = false;
+    $$('.tab').forEach((x) => x.classList.toggle('on', x.dataset.tab === 'login'));
+    $('#authForm').classList.remove('registering');
+    $('#authSubmit').textContent = 'Sign in';
+    $('#authMsg').textContent = '';
+    $('#authUser').value = name || '';
+    $('#authPass').value = '';
+    setTimeout(() => $(name ? '#authPass' : '#authUser').focus(), 60);
+  }
+
   hydrate().then(() => {
+    if (handoff) {
+      const key = handoff.name.toLowerCase();
+      const remembered = store.get(SESSION);
+      if (key && users()[key] && remembered === key) { login(key, true); return; } // remembered: straight in
+      showSignInFor(handoff.name);                                                 // otherwise: just the password
+      return;
+    }
     const fromTab = tab.get(SESSION), saved = store.get(SESSION);
     const sess = fromTab || saved;
     if (sess && users()[sess]) login(sess, !fromTab);

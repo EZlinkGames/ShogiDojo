@@ -89,6 +89,7 @@
       </div>
     </div>
     <div class="clock-pick panel">
+      <div class="cp-row"><span class="cp-label">空想駒 · Imaginary</span><div class="seg" data-imag><button data-v="0">Off</button><button data-v="1">On</button></div><small class="imag-what muted"></small></div>
       <div class="cp-row"><span class="cp-label">持ち時間 · Time</span><div class="seg wrap" id="timeSeg"></div></div>
       <div class="cp-row" id="byoWrap"><span class="cp-label">秒読み · Byōyomi</span><input type="range" id="byoRange" min="1" max="30" step="1"><b id="byoVal">10 s</b>
         <small class="muted">After your main time runs out, each move must be made within this many seconds.</small></div>
@@ -253,7 +254,8 @@
             <select id="onTime" class="style-select"><option value="0">No clock</option><option value="1">1 min</option><option value="3">3 min</option><option value="5">5 min</option><option value="10" selected>10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="60">60 min</option></select>
             + byōyomi <select id="onByo" class="style-select"><option>5</option><option selected>10</option><option>20</option><option>30</option></select> s
           </div>
-          <p class="muted" style="font-size:13px">Your imaginary-piece settings (Samurai, your own piece) are used for the room.</p>
+          <div class="cp-row" style="margin-top:10px">Imaginary pieces <div class="seg" data-imag><button data-v="0">Off</button><button data-v="1">On</button></div><small class="imag-what muted"></small></div>
+          <p class="muted" style="font-size:13px">The room creator's choice is used for both players.</p>
           <button class="btn primary" id="hostBtn">Create room</button>
         </div>
         <div id="hostWait" style="display:none">
@@ -308,6 +310,25 @@
     <button class="btn" id="edCancel">← Back</button>
     <button class="btn" id="edDelete">Delete piece</button>
     <button class="btn primary" id="edSave">Save piece</button>
+  </div>
+</div></div>
+<div class="modal" id="localModal"><div class="panel box" style="max-width:460px">
+  <div class="over-kanji">対局</div>
+  <h3>Two players on one screen</h3>
+  <div class="cp-row" style="justify-content:center;margin:14px 0 4px">Imaginary pieces <div class="seg" data-imag><button data-v="0">Off</button><button data-v="1">On</button></div></div>
+  <p class="imag-what muted" style="font-size:13px;margin:4px 0 0"></p>
+  <div class="ctrls" style="justify-content:center;margin-top:16px">
+    <button class="btn" id="localBack">← Back</button>
+    <button class="btn primary" id="localStart">Start game</button>
+  </div>
+</div></div>
+<div class="modal" id="takebackModal"><div class="panel box" style="max-width:440px">
+  <div class="over-kanji">待った</div>
+  <h3>Take back a move?</h3>
+  <p class="muted" id="tbText"></p>
+  <div class="ctrls" style="justify-content:center;margin-top:14px">
+    <button class="btn" id="tbNo">No · 駄目</button>
+    <button class="btn primary" id="tbYes">Yes · どうぞ</button>
   </div>
 </div></div>
 <div class="modal" id="promoModal"><div class="panel box"><h3>Promote? · 成りますか</h3><div class="promo-opts" id="promoOpts"></div><br><button class="btn small" id="promoBack" style="margin-top:10px">← Back · 戻る</button></div></div>
