@@ -141,6 +141,8 @@
   });
   function login(key, remember = true) {
     me = key;
+    // SakuraBox link: share only the account name (never the password)
+    try { localStorage.setItem('sakurabox.link.shogi', JSON.stringify({ name: users()[key].display, code: '', at: Date.now() })); } catch (e) { }
     if (remember) { store.set(SESSION, key); tab.del(SESSION); }
     else { tab.set(SESSION, key); store.del(SESSION); }
     $('#authPass').value = ''; $('#authPass2').value = '';
@@ -152,6 +154,7 @@
   }
   $('#logoutBtn').addEventListener('click', () => {
     cancelBot(); netReset(); game = null; me = null; store.del(SESSION); tab.del(SESSION);
+    try { localStorage.removeItem('sakurabox.link.shogi'); } catch (e) { }
     $('#saveOut').value = ''; $('#saveInfo').textContent = ''; $('#saveCopy').disabled = $('#saveDownload').disabled = true;
     $('#userBadge').textContent = ''; $('#logoutBtn').style.display = 'none';
     Music.stop(); updateMusicBtn();
